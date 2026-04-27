@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Vida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --accent-pink: #ff8fa3;
+            --accent-glow: rgba(255, 143, 163, 0.5);
+            --text-light: #e0e0e0;
+            --serif-font: 'Cormorant Garamond', serif;
+            --script-font: 'Pinyon Script', cursive;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a1a; /* Fondo exterior para resaltar el iPhone */
+            font-family: var(--serif-font);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Estructura iPhone Rígida --- */
+        .iphone-frame {
+            width: 340px; /* Ajuste para pantallas pequeñas */
+            height: 620px;
+            background: var(--bg-dark);
+            border: 10px solid #222;
+            border-radius: 45px;
+            position: relative;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Nada sale de aquí */
+        }
+
+        .notch {
+            width: 140px;
+            height: 25px;
+            background: #222;
+            margin: 0 auto;
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            z-index: 100;
+            flex-shrink: 0;
+        }
+
+        /* --- Contenedor de Contenido con Scroll --- */
+        .content-wrapper {
+            flex: 1;
+            overflow-y: auto; /* Permite scroll si el texto es largo */
+            padding: 20px 25px;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            scrollbar-width: none; /* Oculta scroll en Firefox */
+        }
+
+        .content-wrapper::-webkit-scrollbar {
+            display: none; /* Oculta scroll en Chrome/Safari */
+        }
+
+        /* --- Secciones --- */
+        .section {
+            display: none;
+            flex-direction: column;
+            min-height: 100%;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .section.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: var(--script-font);
+            font-size: 2.8rem;
+            color: var(--accent-pink);
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px var(--accent-glow);
+            flex-shrink: 0;
+        }
+
+        .text-body {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        /* --- Botón Fijo Abajo --- */
+        .button-container {
+            padding-bottom: 20px;
+            margin-top: auto;
+            flex-shrink: 0;
+        }
+
+        .btn-continue {
+            font-family: var(--serif-font);
+            background: transparent;
+            color: var(--accent-pink);
+            border: 1px solid var(--accent-pink);
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-continue:active {
+            background: var(--accent-pink);
+            color: #000;
+        }
+
+        /* --- Corazones --- */
+        .heart {
+            position: absolute;
+            color: var(--accent-pink);
+            pointer-events: none;
+            z-index: 1;
+            filter: drop-shadow(0 0 2px var(--accent-glow));
+            animation: floatHearts linear forwards;
+        }
+
+        @keyframes floatHearts {
+            0% { transform: translateY(650px) scale(0.5); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-50px) scale(1); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="iphone-frame">
+        <div class="notch"></div>
+        
+        <div class="content-wrapper">
+            <section class="section active" id="sec-1">
+                <h1>Gracias</h1>
+                <div class="text-body">Por cada momento, por cada risa y por ser la luz en mis días.</div>
+                <div class="button-container">
+                    <button class="btn-continue" onclick="nextSection(2)">Continuar</button>
+                </div>
+            </section>
+
+            <section class="section" id="sec-2">
+                <h1>Te amo</h1>
+                <div class="text-body">No quiero que sea un adiós, y si así lo fuera no quisiera que fuera un adiós malo contigo, fuiste, eres y serás lo más importante de mi vida, te amo con todo mi corazón, ser y alma, eres la persona que siempre me dio calma, y aunque no se dieran las cosas, quiero que tengas claro que solo a ti siempre te veré como mi esposa, como la futura madre de mi hijos, te amo.</div>
+                <div class="button-container">
+                    <button class="btn-continue" onclick="nextSection(3)">Continuar</button>
+                </div>
+            </section>
+
+            <section class="section" id="sec-3">
+                <h1>Repentino</h1>
+                <div class="text-body">Por qué? Perdón necesite tiempo para armar toda esta página como toda cualquier otra que te llegue a hacer, no es mi intención hacerte sentir mal, ni mucho menos darte lástima, solo quiero despedirme de la persona que amo como se lo merece, con el esfuerzo que di cada día para que ella no sienta inseguridades en cada que me bese.</div>
+                <div class="button-container">
+                    <button class="btn-continue" onclick="nextSection(4)">Continuar</button>
+                </div>
+            </section>
+
+            <section class="section" id="sec-4">
+                <h1>Reencuentro?</h1>
+                <div class="text-body">No lo sé, todo depende del destino y de tu querer, yo siempre estaré dispuesto a volver a intentarlo, por qué no fue mala nuestra, simplemente no fue el momento, necesito espacio para concentrarme a la nueva vida a la que me estoy adentrando, y también aunque parezca excusa también vi en la tuya, si yo no podía aprender nada por más que lo intentara, no se mucho si te pasaba, pero prefiero que te vaya bien, mejor que a mí.</div>
+                <div class="button-container">
+                    <button class="btn-continue" onclick="nextSection(5)">Continuar</button>
+                </div>
+            </section>
+
+            <section class="section" id="sec-5">
+                <h1>Amor</h1>
+                <div class="text-body">Te amo, quizás no me lo creas, quizás no lo sientas, no lo sé, pero te lo expresaré tanto en textos que te hagan sentir como si mi corazón hacia ti estuviera abierto, pero no es así, por qué eres mi corazón, mi razón, y cuando te vas siento como todo se va contigo, pero prefiero aceptar este camino que aunque sea sin ti siempre estaré preocupado por lo que le vaya a pasar a mi princesa ❤️.</div>
+                <div class="button-container">
+                    <button class="btn-continue" onclick="nextSection(6)">Continuar</button>
+                </div>
+            </section>
+
+            <section class="section" id="sec-6">
+                <h1>Nosotros</h1>
+                <div class="text-body">Quizás no fui perfecto, o algo mejor, pero siempre di lo mejor de mi para que te sientas feliz con nuestra relación, cosa que no sentí suficiente por un momento, pero si lo fui, eso sí que es cierto, pero bueno mucho yo, tú, tu fuiste lo mejor que me pasó, y pasara por siempre, te amo mucho, tu voz la amo y me calma cada vez que la escucho, no quiero “mis cosas”, dejaron de serlo hace mucho, lo único que ahora es mío son los sentimientos que desde que terminamos están de luto, pero aún así mejoraré por ti, por si algún día el destino nos trae de vuelta aquí, ser la mejor versión para cuando te vea, no es algo probable, pero si pasa no te soltaré, o bueno solo si tú lo quieres así, sino lo haré, aunque duela.</div>
+                <div class="button-container">
+                    <button class="btn-continue" onclick="nextSection(7)">Continuar</button>
+                </div>
+            </section>
+
+            <section class="section" id="sec-7">
+                <h1>Adiós</h1>
+                <div class="text-body">Esa palabra es muy general, verdad?, yo no me despido de ti aunque no estés en mi camino, estos días han sido difíciles sin ti como lo seguirán siendo, pero lo entiendo no solo los míos, los tuyos igual, perdón, perdón millón de veces se que no resuelve nada aunque volvamos en estos momentos, quizás pienses que mi valor no es más que mrd, quizás no, no lo sé pero sabes que si se?.</div>
+                <div class="button-container">
+                    <button class="btn-continue" onclick="nextSection(8)">Continuar</button>
+                </div>
+            </section>
+
+            <section class="section" id="sec-8">
+                <h1>Eres perfecta</h1>
+                <div class="text-body">Te adoro, te amo, te extraño, siempre serás mi wawa linda aunque pasen mil años, la más hermosa y perfecta, te amo te lo repetiría y daría mil vueltas, de emoción, te amo te amo te amo y te pido perdón, quiero que te cuides aunque no esté yo para hacerte rabiar, reír, llorar, hacer enojar o poco más explotes por emocionar, te amo y sin más, me despido mi vida hermosa, esto no termina acá 💗</div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function nextSection(secNum) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            const nextSec = document.getElementById('sec-' + secNum);
+            nextSec.classList.add('active');
+            // Reiniciar el scroll al cambiar de sección
+            document.querySelector('.content-wrapper').scrollTop = 0;
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 300 + 20 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+            heart.style.opacity = Math.random() * 0.5;
+            
+            document.querySelector('.iphone-frame').appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
